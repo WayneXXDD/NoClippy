@@ -1,9 +1,19 @@
-<Project Sdk="Dalamud.NET.SDK/15.0.0">
-
-    <PropertyGroup>
-        <Version>0.5.0.24</Version>
-        <Nullable>disable</Nullable>
-        <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
-    </PropertyGroup>
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>NoClippy</AssemblyName>
+    <RootNamespace>NoClippy</RootNamespace>
+    <Version>0.5.0.25</Version>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove=".github/**/*.cs" />
+    <Reference Include="Dalamud;Dalamud.Bindings.ImGui;FFXIVClientStructs;InteropGenerator.Runtime;Lumina;Lumina.Excel;Newtonsoft.Json">
+      <HintPath>$(DalamudLibPath)%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
 </Project>

@@ -1,0 +1,27 @@
+{
+  "InternalName": "NoClippy",
+  "Name": "NoClippy",
+  "Version": "0.5.0.25",
+  "Project": "NoClippy.csproj",
+  "Manifest": "NoClippy.json",
+  "Upstream": "UnknownX7/NoClippy",
+  "ChangedOriginalFiles": [
+    "Game.cs",
+    "NoClippy.csproj"
+  ],
+  "ConfigFiles": [
+    "Configuration.cs",
+    "Modules/AnimationLock.cs"
+  ],
+  "NativeChecks": [
+    {
+      "Assembly": "NoClippy.dll",
+      "Namespace": "NoClippy",
+      "Type": "Game",
+      "Method": "CastBeginDetour",
+      "SdkType": "PacketDispatcher",
+      "SdkDelegate": "HandleActorCastPacket"
+    }
+  ],
+  "UpstreamBase": "3f4b37739bbdccd1833b042018b01be84a7d382b"
+}

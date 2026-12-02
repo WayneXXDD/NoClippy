@@ -5,6 +5,8 @@ using FFXIVClientStructs.FFXIV.Application.Network;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
+using FFXIVClientStructs.FFXIV.Client.Game.Network;
+using FFXIVClientStructs.FFXIV.Client.Network;
 
 namespace NoClippy
 {
@@ -40,12 +42,13 @@ namespace NoClippy
         private static bool invokeCastInterrupt = false;
         public delegate void CastBeginDelegate(ulong objectID, nint packetData);
         public static event CastBeginDelegate OnCastBegin;
-        private static Hook<CastBeginDelegate> CastBeginHook;
-        private static void CastBeginDetour(ulong objectID, nint packetData)
+        // Compatibility patch (2026-12-02): use the SDK's native actor-cast signature.
+        private static Hook<PacketDispatcher.Delegates.HandleActorCastPacket> CastBeginHook;
+        private static void CastBeginDetour(uint objectID, ActorCastPacket* packetData)
         {
             CastBeginHook.Original(objectID, packetData);
             if (objectID != DalamudApi.ObjectTable.LocalPlayer?.GameObjectId) return;
-            OnCastBegin?.Invoke(objectID, packetData);
+            OnCastBegin?.Invoke(objectID, (nint)packetData);
             invokeCastInterrupt = true;
         }
 
@@ -90,7 +93,7 @@ namespace NoClippy
 
             UseActionHook = DalamudApi.GameInteropProvider.HookFromAddress<ActionManager.Delegates.UseAction>((nint)ActionManager.MemberFunctionPointers.UseAction, UseActionDetour);
             UseActionLocationHook = DalamudApi.GameInteropProvider.HookFromAddress<UseActionLocationDelegate>((nint)ActionManager.MemberFunctionPointers.UseActionLocation, UseActionLocationDetour);
-            CastBeginHook = DalamudApi.GameInteropProvider.HookFromAddress<CastBeginDelegate>(DalamudApi.SigScanner.ScanText("40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B D1"), CastBeginDetour); // Bad sig, found within ActorCast packet
+            CastBeginHook = DalamudApi.GameInteropProvider.HookFromAddress<PacketDispatcher.Delegates.HandleActorCastPacket>((nint)PacketDispatcher.MemberFunctionPointers.HandleActorCastPacket, CastBeginDetour);
             CastInterruptHook = DalamudApi.GameInteropProvider.HookFromAddress<CastInterruptDelegate>(DalamudApi.SigScanner.ScanText("48 8B C4 48 83 EC 48 48 89 58 08"), CastInterruptDetour);
             ReceiveActionEffectHook = DalamudApi.GameInteropProvider.HookFromAddress<ActionEffectHandler.Delegates.Receive>(ActionEffectHandler.Addresses.Receive.Value, ReceiveActionEffectDetour);
             SendPacketHook = DalamudApi.GameInteropProvider.HookFromAddress<ZoneClient.Delegates.SendPacket>((nint)ZoneClient.MemberFunctionPointers.SendPacket, SendPacketDetour);
