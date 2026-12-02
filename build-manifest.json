@@ -1,0 +1,26 @@
+[
+  {
+    "Author": "UnknownX",
+    "Name": "NoClippy",
+    "Punchline": "Reduces the effects of lag on certain aspects of the game, and can show GCD clips",
+    "Description": "Reduces the effects of lag on certain aspects of the game, such as weaving and statuses. Usable as an alternative, or in addition, to XivAlexander.",
+    "IconUrl": "",
+    "ImageUrls": [
+      ""
+    ],
+    "RepoUrl": "https://github.com/WayneXXDD/NoClippy",
+    "CategoryTags": [
+      "jobs",
+      "utility"
+    ],
+    "InternalName": "NoClippy",
+    "AssemblyVersion": "0.5.0.25",
+    "Changelog": "Compatibility build: native hook declarations updated for API 15; existing settings and commands are retained.",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/WayneXXDD/NoClippy/plugin-repo/plugins/NoClippy/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/WayneXXDD/NoClippy/plugin-repo/plugins/NoClippy/latest.zip",
+    "LastUpdate": 1796213648
+  }
+]

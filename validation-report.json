@@ -1,0 +1,15 @@
+{
+  "Plugin": "NoClippy",
+  "Version": "0.5.0.25",
+  "DalamudApiLevel": 15,
+  "SourceCommit": "4982ac537d0fbe7f71090e17e3b9d61599f3737b",
+  "UpstreamBase": "3f4b37739bbdccd1833b042018b01be84a7d382b",
+  "DllSha256": "23d327419abd5bb67655226f81e35159213d1c7f96c2382ca3b2488d1746b2d8",
+  "ZipSha256": "0828fbf02964dfe60c2b18637f1d65de934bf607ac2b505e68351b6697459810",
+  "SourceZipSha256": "24b7bc9c62b0758b74d4880b62635aa48f555b1e142964c1a95c99ecc9d544c1",
+  "SdkSha256": "2ead3c5917276763cd872c9b8594c66b2e1aae1a7181e6d35aaff3e0111aef08",
+  "ConfigurationSourceUnchanged": true,
+  "NativeHookSignaturesVerified": true,
+  "BinaryPrivacyCheckPassed": true,
+  "InGameTested": false
+}
